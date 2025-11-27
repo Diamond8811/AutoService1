@@ -1,0 +1,95 @@
+﻿<Page x:Class="AutoService1.Pages.PartsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Запчасти">
+
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" Background="Transparent" Padding="20,15">
+            <TextBlock Text="Управление запчастями" 
+                      Style="{StaticResource HeaderText}"/>
+        </Border>
+
+        <!-- Панель управления -->
+        <Border Grid.Row="1" Background="{StaticResource LightBrush}" 
+                Padding="15" Margin="20,0,20,20" CornerRadius="10">
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="BtnAddPart" 
+                        Content="➕ Добавить запчасть" 
+                        Style="{StaticResource ModernButton}"
+                        Background="{StaticResource SuccessBrush}"
+                        Click="BtnAddPart_Click"/>
+
+                <Button x:Name="BtnEditPart" 
+                        Content="✏️ Редактировать" 
+                        Style="{StaticResource ModernButton}"
+                        Background="{StaticResource SecondaryBrush}"
+                        Margin="10,0,0,0"
+                        Click="BtnEditPart_Click"/>
+
+                <Button x:Name="BtnDeletePart" 
+                        Content="🗑️ Удалить" 
+                        Style="{StaticResource ModernButton}"
+                        Background="{StaticResource DangerBrush}"
+                        Margin="10,0,0,0"
+                        Click="BtnDeletePart_Click"/>
+
+                <ComboBox x:Name="CmbSupplierFilter"
+                         Width="200" Height="35"
+                         Margin="20,0,0,0"
+                         SelectionChanged="CmbSupplierFilter_SelectionChanged">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+        </Border>
+
+        <!-- Таблица запчастей -->
+        <Border Grid.Row="2" Background="White" Margin="20,0,20,20">
+            <DataGrid x:Name="PartsGrid" 
+                      Style="{StaticResource ModernDataGrid}"
+                      AutoGenerateColumns="False"
+                      SelectionMode="Single"
+                      SelectionChanged="PartsGrid_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" 
+                                       Binding="{Binding PartID}" 
+                                       Width="50"/>
+                    <DataGridTextColumn Header="Название" 
+                                       Binding="{Binding Name}" 
+                                       Width="200"/>
+                    <DataGridTextColumn Header="Артикул" 
+                                       Binding="{Binding PartNumber}" 
+                                       Width="120"/>
+                    <DataGridTextColumn Header="Поставщик" 
+                                       Binding="{Binding Suppliers.Name}" 
+                                       Width="150"/>
+                    <DataGridTextColumn Header="Себестоимость" 
+                                       Binding="{Binding Cost, StringFormat={}{0}₽}" 
+                                       Width="100"/>
+                    <DataGridTextColumn Header="Цена" 
+                                       Binding="{Binding Price, StringFormat={}{0}₽}" 
+                                       Width="100"/>
+                    <DataGridTextColumn Header="Количество" 
+                                       Binding="{Binding Quantity}" 
+                                       Width="80"/>
+                    <DataGridTextColumn Header="Мин. запас" 
+                                       Binding="{Binding MinQuantity}" 
+                                       Width="80"/>
+                    <DataGridCheckBoxColumn Header="Активна" 
+                                           Binding="{Binding IsActive}" 
+                                           Width="70"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</Page>
